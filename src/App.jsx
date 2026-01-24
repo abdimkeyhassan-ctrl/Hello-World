@@ -1,34 +1,50 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
+import { Welcome } from './Welcome.jsx'
+import { Hello } from './Hello.jsx'
+import { Button } from './Button.jsx'
+import { ContactForm } from './ContactForm.jsx'
+import { StyledForm } from './StyledForm.jsx'
+import { CandidateProfile } from './CandidateProfile.jsx'
 import './App.css'
+import { Greeting } from './Greeting.jsx' 
+import { UserProfile } from './UserProfile.jsx'
+import { CardWrapper } from './CardWrapper.jsx'
+import { UserDetails } from './UserDetails.jsx'
+import { ProductList } from './ProductList.jsx'
+import { NameList } from './NameList.jsx'
+import { Product } from './Product.jsx'
+
+
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Hello World!</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+   <div>
+    <NameList />
+    <ProductList />
+    <UserDetails name="Abdi Hassan" isOnline={true} isPremium={true} isNewUser={true} role="admin"/>
+    <UserDetails name="Ayub" isOnline={true} hideOffline={ true } role="vip"/>
+    <CardWrapper title="User profile">
+      <p>Abdi Hassan</p>
+      <p>abdi@gmail.com</p>
+      <button>Edit Profile</button>
+    </CardWrapper>
+
+    <Greeting name="Abdulmuhaymin" message="Welcome" />
+    <Greeting name="yahya"/>
+    <Greeting message="Good morning"/>
+    <Greeting />
+
+    <Product title="Gaming Laptop" price={999.99} inStock={true} categories={['Electronics', 'Computers', "Gaming"]} />
+    <Welcome name="kassim" alias="batman" />
+    <Welcome name="ayub" alias="superman" />
+    <Welcome name="Halima" alias="spiderwoman" />
+    <StyledForm />
+    <ContactForm />
+    <UserProfile />
+    <CandidateProfile />
+    <Hello />
+   
+    <Button />
+    </div>
   )
 }
 
